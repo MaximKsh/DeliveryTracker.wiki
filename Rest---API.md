@@ -1,4 +1,4 @@
-**Создание группы: ** 
+**Создание группы:**     
 Создается группа и аккаунт создателя для нее   
 Запрос:
 POST _/groups/create_   
@@ -8,18 +8,21 @@ POST _/groups/create_
         CreatorDisplayableName: "Главный",
         CreatorPassword: "123aZ!",
     } 
-Ответ содержит автосгенерированный username, отображаемое имя пользователя и группы.    
+Ответ содержит автосгенерированный username, отображаемое имя пользователя и группы.   
+ 
     {
         "userName": "aNmTegMRFY",
         "displayableName": "Главный",
-        "group": "Моя группа"
+        "group": "Моя группа",
+        "role": "CreatorRole"
     }
 
 **Приглашение управляющего(только для создателя):**    
 Создается приглашение в группу для управляюшего.
 Запрос:    
-GET _/groups/invite_manager_    
+GET _/groups/invite_manager_     
 В ответе будет код приглашения, роль, группа(для которой код предназначен) и дата, до которой действителен код
+    
     {
         "invitationCode": "2aP5mbW6x2",
         "role": "ManagerrRole",
@@ -31,11 +34,32 @@ GET _/groups/invite_manager_
 **Приглашение Исполнителя(только для создателя и управляющего):**    
 Создается приглашение в группу для исполнителя.
 Запрос:    
-GET _/groups/invite_performer_    
+GET _/groups/invite_performer_   
 В ответе будет код приглашения, роль, группа(для которой код предназначен) и дата, до которой действителен код
+
     {
         "invitationCode": "2aP5mbW6x2",
         "role": "PerformerRole",
         "expirationDate": "2017-09-27T12:20:37.3727177Z",
         "groupName": "Моя группа"
+    }
+
+
+**Принять приглашение**    
+Принять приглашение в группу, указав отображаемое имя и пароль для входа.    
+POST _/groups/accept_invitation_    
+
+    {
+        InvitationCode: "ugHtN2raUR",
+        DisplayableName: "Иван Петрович",
+        Password: "!Petrovich1"
+    }
+
+В ответе будет логин, имя пользователя, его роль, группа 
+    
+    {
+        "userName": "aNmTegMRFY",
+        "displayableName": "Главный",
+        "group": "Моя группа",
+        "role": "PerformerRole"
     }
