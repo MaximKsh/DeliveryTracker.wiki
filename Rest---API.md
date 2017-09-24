@@ -63,3 +63,22 @@ POST _/groups/accept_invitation_
         "group": "Моя группа",
         "role": "PerformerRole"
     }
+
+
+**Выписать себе токен: **    
+Выписать токен для совершения действий, необходимых авторизации.
+POST _/session/login_     
+
+    {
+        Username: "aNmTegMRFY",
+        Password: "123aZ!",
+        Role: "CreatorRole",
+    }
+
+В ответе будет:
+
+    {
+         "displayableName": "Главный",
+         "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYU5tVGVnTVJGWSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkNyZWF0b3JSb2xlIiwibmJmIjoxNTA2MjY2MDc4LCJleHAiOjE1MDYyNjYxMzgsImlzcyI6IkRlbGl2ZXJ5VHJhY2tlciIsImF1ZCI6Imh0dHA6Ly9sb2NhbGhvc3Q6NTAwMC8ifQ.1OkqJgSsZ6-uwrq0RmH99dP5L_h6z97PkNj29TkqmrQ",
+         "role": "CreatorRole"
+    }
