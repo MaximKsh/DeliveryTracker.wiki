@@ -1,7 +1,7 @@
 **Создание группы:**     
 Создается группа и аккаунт создателя для нее   
 Запрос:
-POST _/groups/create_   
+POST _/api/groups/create_   
     
     {
         GroupName: "Моя группа",
@@ -20,7 +20,7 @@ POST _/groups/create_
 **Приглашение управляющего(только для создателя):**    
 Создается приглашение в группу для управляюшего.
 Запрос:    
-GET _/groups/invite_manager_     
+GET _/api/groups/invite_manager_     
 В ответе будет код приглашения, роль, группа(для которой код предназначен) и дата, до которой действителен код
     
     {
@@ -34,7 +34,7 @@ GET _/groups/invite_manager_
 **Приглашение Исполнителя(только для создателя и управляющего):**    
 Создается приглашение в группу для исполнителя.
 Запрос:    
-GET _/groups/invite_performer_   
+GET _/api/groups/invite_performer_   
 В ответе будет код приглашения, роль, группа(для которой код предназначен) и дата, до которой действителен код
 
     {
@@ -47,7 +47,7 @@ GET _/groups/invite_performer_
 
 **Принять приглашение**    
 Принять приглашение в группу, указав отображаемое имя и пароль для входа.    
-POST _/groups/accept_invitation_    
+POST _/api/groups/accept_invitation_    
 
     {
         InvitationCode: "ugHtN2raUR",
@@ -66,8 +66,8 @@ POST _/groups/accept_invitation_
 
 
 **Выписать себе токен:**    
-Выписать токен для совершения действий, необходимых авторизации.
-POST _/session/login_     
+Выписать токен для совершения действий, требующих авторизации.
+POST _/api/session/login_     
 
     {
         Username: "aNmTegMRFY",
@@ -81,4 +81,20 @@ POST _/session/login_
          "displayableName": "Главный",
          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYU5tVGVnTVJGWSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkNyZWF0b3JSb2xlIiwibmJmIjoxNTA2MjY2MDc4LCJleHAiOjE1MDYyNjYxMzgsImlzcyI6IkRlbGl2ZXJ5VHJhY2tlciIsImF1ZCI6Imh0dHA6Ly9sb2NhbGhvc3Q6NTAwMC8ifQ.1OkqJgSsZ6-uwrq0RmH99dP5L_h6z97PkNj29TkqmrQ",
          "role": "CreatorRole"
+    }
+
+**Получить информацию о текущей сессии:**    
+Получить информацию о пользователе, предоставив токен.    
+GET _/api/session/check_    
+В ответе будет:
+
+    {
+         "displayableName": "SomeName"
+         "group": "group",
+         "role": "role"
+         "userName" :"username",
+         "position": {
+              "latitude": 1,
+              "longitude": 2,
+         }
     }
