@@ -56,8 +56,9 @@ POST _/api/group/accept_invitation_
 В ответе будет логин, имя пользователя, его роль, группа 
     
     {
-        "userName": "aNmTegMRFY",
-        "displayableName": "Главный",
-        "group": "Моя группа",
-        "role": "PerformerRole"
+        "userName": "stb8ex8EFW",
+        "displayableName": "Иван Петрович",
+        "group": "123",
+        "role": "PerformerRole",
+        "position": null
     }
