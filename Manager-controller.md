@@ -42,3 +42,26 @@ POST _/api/manager/cancel_task_
 
 Возможные ошибки:    
 400, 401, 403, 404
+
+**Подробности о задании:**    
+Получить информацию о задании.        
+GET _/api/manager/task/{id}_     
+Ответ:
+
+    {
+        "id": "9cc59df9-2015-4812-9305-283f1595d139",
+        "taskState": "TaskState_CancelledByManager",
+        "caption": "123",
+        "content": "432",
+        "senderUserName": "xaY8NAfXG2",
+        "senderDisplayableName": "Иван Петрович",
+        "performerUserName": null,
+        "performerDisplayableName": null,
+        "creationDate": "2017-10-13T13:23:23.99665",
+        "deadline": "2015-06-19T05:35:50",
+        "inWorkDate": null,
+        "completionDate": "2017-10-13T13:31:47.030821"
+    }
+
+Возможные ошибки:    
+400, 401, 403, 404
