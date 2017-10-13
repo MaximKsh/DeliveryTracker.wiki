@@ -100,6 +100,42 @@ GET _/api/performer/undistributed_tasks/_
 400, 401, 403, 404
 
 **Список заданий, выполняемых пользователем:**    
+GET _/api/performer/my_tasks/_     
+Ответ:
+
+    [
+        {
+            "id": "1f4c5b44-f65d-4866-9491-e86c176381df",
+            "taskState": "TaskState_InWork",
+            "caption": "Task1",
+            "contentPreview": "432",
+            "senderUserName": "yYMfugE7rA",
+            "senderDisplayableName": "Иван Петрович",
+            "performerUserName": "gm3rr3BT3E",
+            "performerDisplayableName": "Иван Петрович",
+            "creationDate": "2017-10-13T22:53:09.530908",
+            "deadline": "2015-06-19T05:35:50",
+            "inWorkDate": "2017-10-13T23:06:44.397976",
+            "completionDate": null
+        },
+        {
+            "id": "97349457-dd90-4ff6-98ac-a9c71569dc23",
+            "taskState": "TaskState_Performed",
+            "caption": "Task2",
+            "contentPreview": "432",
+            "senderUserName": "yYMfugE7rA",
+            "senderDisplayableName": "Иван Петрович",
+            "performerUserName": "gm3rr3BT3E",
+            "performerDisplayableName": "Иван Петрович",
+            "creationDate": "2017-10-13T22:53:20.382622",
+            "deadline": "2015-06-19T05:35:50",
+            "inWorkDate": "2017-10-13T23:08:48.745417",
+            "completionDate": "2017-10-13T23:10:05.696594"
+        }
+    ]
+
+Возможные ошибки:    
+400, 401, 403, 404
 
 **Подробности о задании:**    
 Получить информацию о задании.        
