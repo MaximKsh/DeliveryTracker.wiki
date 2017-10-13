@@ -89,4 +89,36 @@ GET _/api/manager/my_tasks_
     ]  
 
 Возможные ошибки:    
-400, 401, 403, 404          
+400, 401, 403, 404  
+
+**Доступные исполнители:**    
+Получить список доступных исполнителей.       
+GET _/api/manager/available_performers_    
+Ответ:    
+
+    [
+        {
+            "userName": "ygdPtea3Zn",
+            "displayableName": "Иван Петрович",
+            "group": null,
+            "role": null,
+            "position": {
+                "longitude": 15,
+                "latitude": 10
+            }
+        },
+        {
+            "userName": "stb8ex8EFW",
+            "displayableName": "Иван Петрович",
+            "group": null,
+            "role": null,
+            "position": {
+                "longitude": 15,
+                "latitude": 10
+            }
+        }
+    ]
+
+
+Возможные ошибки:    
+400, 401, 403, 404  
