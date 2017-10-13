@@ -71,7 +71,7 @@ GET _/api/manager/task/{id}_
 GET _/api/manager/my_tasks_   
 Ответ:
 
-   [
+    [
         {
             "id": "9cc59df9-2015-4812-9305-283f1595d139",
             "taskState": "TaskState_CancelledByManager",
