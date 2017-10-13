@@ -28,7 +28,7 @@ POST _/api/performer/inactive_
 
 **Подробности о задании:**    
 Получить информацию о задании.        
-GET _/api/manager/task/{id}_     
+GET _/api/performer/task/{id}_     
 Ответ:
 
     {
