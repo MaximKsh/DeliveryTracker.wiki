@@ -17,6 +17,8 @@ POST _/api/performer/update_position_
 POST _/api/performer/inactive_    
 Ответ:    
 200 без содержания    
+Возможные ошибки:       
+400, 401, 404    
 
 **Взять задание в работу:**    
 
