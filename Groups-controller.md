@@ -5,14 +5,19 @@ POST _/api/group/create_
     
     {
         GroupName: "Моя группа",
-        CreatorDisplayableName: "Главный",
+        // CreatorDisplayableName: "Главный",
+        PhoneNumber:...
+        Name:..
+        Surname:...
         CreatorPassword: "123aZ!",
     } 
 Ответ содержит автосгенерированный username, отображаемое имя пользователя и группы.   
  
     {
         "userName": "aNmTegMRFY",
-        "displayableName": "Главный",
+        PhoneNumber:...
+        Name:..
+        Surname:...
         "group": "Моя группа",
         "role": "CreatorRole"
     }
@@ -22,13 +27,19 @@ POST _/api/group/create_
 
 **Приглашение управляющего(только для создателя):**    
 Создается приглашение в группу для управляюшего.
-Запрос:    
-GET _/api/groups/invite_manager_     
+Запрос:        
+POST _/api/groups/invite_manager_     
+{
+    phone:
+    name:
+    surname:
+}
+Отправляется смс.
 В ответе будет код приглашения, роль, группа(для которой код предназначен) и дата, до которой действителен код
     
     {
         "invitationCode": "2aP5mbW6x2",
-        "role": "ManagerrRole",
+        "role": "ManagerRole",
         "expirationDate": "2017-09-27T12:20:37.3727177Z",
         "groupName": "Моя группа"
     }
@@ -58,7 +69,6 @@ POST _/api/group/accept_invitation_
 
     {
         InvitationCode: "ugHtN2raUR",
-        DisplayableName: "Иван Петрович",
         Password: "!Petrovich1"
     }
 
@@ -66,7 +76,9 @@ POST _/api/group/accept_invitation_
     
     {
         "userName": "stb8ex8EFW",
-        "displayableName": "Иван Петрович",
+        Surname:
+        Name:
+        phone
         "group": "123",
         "role": "PerformerRole",
         "position": null
@@ -74,3 +86,19 @@ POST _/api/group/accept_invitation_
 
 Возможные ошибки:    
 400, 404
+
+
+редактирование данных пользователя
+{
+name
+surname
+phone
+}
+Ответ 
+{
+name
+surname
+phone
+role,
+instance
+}
