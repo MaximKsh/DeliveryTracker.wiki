@@ -159,3 +159,5 @@ GET _/api/performer/task/{id}_
 
 Возможные ошибки:    
 400, 401, 403, 404
+
+// добавить резервирование из NewUndistributed в New
